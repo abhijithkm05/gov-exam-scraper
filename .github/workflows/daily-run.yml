@@ -1,4 +1,4 @@
-﻿name: Daily Exam Tracker & Notion Sync
+name: Daily Exam Tracker & Notion Sync
 
 on:
   schedule:
@@ -7,6 +7,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-exam-tracker-main
+  cancel-in-progress: false
 
 jobs:
   scrape-and-sync:
