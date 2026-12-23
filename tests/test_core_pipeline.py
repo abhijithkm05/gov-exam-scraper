@@ -166,3 +166,34 @@ def test_json_state_caches_valid_schema() -> None:
         st = json.loads(state_file.read_text(encoding="utf-8"))
         assert isinstance(st, dict)
         assert "last_git_commit" in st
+
+def test_no_undefined_runtime_names_in_src() -> None:
+    """AST static check ensuring zero undefined runtime names (prevents truncated-header NameErrors)."""
+    import builtins
+
+    for pf in sorted((SRC_DIR / "gov_exam_scraper").glob("*.py")):
+        tree = ast.parse(pf.read_text(encoding="utf-8"), filename=str(pf))
+        defined = set(dir(builtins))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    defined.add(a.asname or a.name.split(".")[0])
+            elif isinstance(node, ast.ImportFrom):
+                for a in node.names:
+                    defined.add(a.asname or a.name)
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                defined.add(node.name)
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    for arg in node.args.posonlyargs + node.args.args + node.args.kwonlyargs:
+                        defined.add(arg.arg)
+                    if node.args.vararg:
+                        defined.add(node.args.vararg.arg)
+                    if node.args.kwarg:
+                        defined.add(node.args.kwarg.arg)
+            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                defined.add(node.id)
+            elif isinstance(node, ast.ExceptHandler) and node.name:
+                defined.add(node.name)
+        used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+        undef = sorted(used - defined)
+        assert not undef, f"Undefined runtime names in {pf.name}: {undef}"
