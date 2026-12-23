@@ -8,7 +8,7 @@ from gov_exam_scraper.fetch import ContentFetcher
 from gov_exam_scraper.models import ExamRecord, ScraperSettings, ScraperSource, Sector
 from gov_exam_scraper.parse import GroqParser
 
-DEFAULT_SOURCES = [
+DEFAULT_SOURCES: list[ScraperSource] = [
     ScraperSource(
         name="KPSC Karnataka Recruitment",
         url="https://kpsc.kar.nic.in/",
@@ -22,9 +22,75 @@ DEFAULT_SOURCES = [
         use_playwright=False,
     ),
     ScraperSource(
-        name="Karnataka FreeJobAlert",
-        url="https://www.freejobalert.com/karnataka-government-jobs/",
+        name="Karnataka State Police",
+        url="https://ksp-recruitment.in/",
+        sector_hint=Sector.POLICE,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="Karnataka Forest Department",
+        url="https://aranya.gov.in/",
         sector_hint=Sector.STATE_PSC,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="Karnataka High Court",
+        url="https://karnatakajudiciary.kar.nic.in/recruitment.php",
+        sector_hint=Sector.STATE_PSC,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="KPTCL Recruitment",
+        url="https://kptcl.karnataka.gov.in/",
+        sector_hint=Sector.PSU,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="BMRCL Careers",
+        url="https://english.bmrc.co.in/Career",
+        sector_hint=Sector.PSU,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="Karnataka School Education (DSEL)",
+        url="https://schooleducation.karnataka.gov.in/",
+        sector_hint=Sector.TEACHING,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="IBPS Official Portal",
+        url="https://www.ibps.in/",
+        sector_hint=Sector.BANKING,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="SBI Careers Current Openings",
+        url="https://sbi.co.in/web/careers/current-openings",
+        sector_hint=Sector.BANKING,
+        use_playwright=True,
+    ),
+    ScraperSource(
+        name="RBI Vacancies",
+        url="https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+        sector_hint=Sector.BANKING,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="NABARD Careers Notices",
+        url="https://www.nabard.org/careers-notices.aspx",
+        sector_hint=Sector.BANKING,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="NICL Recruitment",
+        url="https://nationalinsurance.nic.co.in/en/recruitment",
+        sector_hint=Sector.BANKING,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="LIC India Careers",
+        url="https://licindia.in/careers",
+        sector_hint=Sector.BANKING,
         use_playwright=False,
     ),
     ScraperSource(
@@ -38,6 +104,60 @@ DEFAULT_SOURCES = [
         url="https://ssc.gov.in/",
         sector_hint=Sector.SSC,
         use_playwright=True,
+    ),
+    ScraperSource(
+        name="RRB Bangalore",
+        url="https://www.rrbbnc.gov.in/",
+        sector_hint=Sector.RAILWAY,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="NTA Examinations",
+        url="https://www.nta.ac.in/",
+        sector_hint=Sector.OTHER,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="EPFO Recruitment",
+        url="https://www.epfindia.gov.in/site_en/Miscellaneous_Recruitment.php",
+        sector_hint=Sector.UPSC,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="ISRO Careers",
+        url="https://www.isro.gov.in/Careers.html",
+        sector_hint=Sector.ENGINEERING,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="HAL Career Listing",
+        url="https://hal-india.co.in/Career_Listing.aspx",
+        sector_hint=Sector.DEFENCE,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="BEL Careers",
+        url="https://bel-india.in/careers/",
+        sector_hint=Sector.DEFENCE,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="DRDO RAC Recruitment",
+        url="https://rac.gov.in/",
+        sector_hint=Sector.DEFENCE,
+        use_playwright=False,
+    ),
+    ScraperSource(
+        name="AAI Recruitment",
+        url="https://www.aai.aero/en/careers/recruitment",
+        sector_hint=Sector.PSU,
+        use_playwright=True,
+    ),
+    ScraperSource(
+        name="Karnataka FreeJobAlert",
+        url="https://www.freejobalert.com/karnataka-government-jobs/",
+        sector_hint=Sector.STATE_PSC,
+        use_playwright=False,
     ),
 ]
 
